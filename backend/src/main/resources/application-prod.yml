@@ -28,6 +28,7 @@ spring:
       chat: google-genai
       embedding:
         text: google-genai
+
     google:
       genai:
         api-key: ${GEMINI_API_KEY}
@@ -35,11 +36,13 @@ spring:
           model: gemini-2.5-flash-lite
           temperature: 0.1
         embedding:
+          api-key: ${GEMINI_API_KEY}
           text:
             options:
               model: gemini-embedding-001
               dimensions: 768
               task-type: SEMANTIC_SIMILARITY
+
     vectorstore:
       pgvector:
         index-type: HNSW
