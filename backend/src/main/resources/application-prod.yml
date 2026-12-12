@@ -1,4 +1,10 @@
+
 spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaEmbeddingAutoConfiguration
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaChatAutoConfiguration
+
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -8,6 +14,7 @@ spring:
       minimum-idle: 2
       connection-timeout: 30000
       leak-detection-threshold: 20000
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,6 +22,7 @@ spring:
     properties:
       hibernate:
         format_sql: false
+
   ai:
     model:
       chat: google-genai
@@ -40,6 +48,7 @@ spring:
         table-name: vector_store_gemini
         schema-name: public
         initialize-schema: true
+
   servlet:
     multipart:
       max-file-size: 25MB
